@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>С 8 Марта, рыжик! ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ─── RESET & BASE ─── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg2: #ffeef2;
+            --pink: #ff85a2;
+            --pink-d: #e05070;
+            --pink-glow: rgba(255, 133, 162, .35);
+            --text: #1a1a2e;
+            --muted: #8a8a9a;
+            --card: #ffffff;
+            --border: #f0d8df;
+            --r: 18px;
+            --rBtn: 50px;
+            --sh: 0 6px 28px rgba(255, 100, 140, .13);
+            --sh-sm: 0 2px 12px rgba(0, 0, 0, .07);
+            --tr: .4s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+            color: var(--text);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        /* ─── SVG BACKGROUND ─── */
+        #bgWrap {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .float-icon {
+            position: absolute;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0
+            }
+
+            8% {
+                opacity: .55
+            }
+
+            90% {
+                opacity: .45
+            }
+
+            100% {
+                transform: translateY(-14vh) rotate(360deg);
+                opacity: 0
+            }
+        }
+
+        /* ─── SCREENS ─── */
+        .screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(22px);
+            transition: opacity .55s ease, transform .55s ease;
+            overflow-y: auto;
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0)
+        }
+
+        /* ─── STEP DOTS ─── */
+        .step-dots {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .step-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: background .3s, transform .3s;
+        }
+
+        .step-dot.on {
+            background: var(--pink);
+            transform: scale(1.45)
+        }
+
+        /* ─── BUTTONS ─── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 15px 36px;
+            background: var(--pink);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: .95rem;
+            font-weight: 700;
+            letter-spacing: .3px;
+            border: none;
+            border-radius: var(--rBtn);
+            cursor: pointer;
+            box-shadow: 0 6px 22px var(--pink-glow);
+            transition: transform .13s cubic-bezier(.34, 1.56, .64, 1),
+                box-shadow .15s, opacity .2s;
+            touch-action: manipulation;
+        }
+
+        .btn:hover:not(:active):not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px var(--pink-glow)
+        }
+
+        .btn:active {
+            transform: scale(.91) !important;
+            box-shadow: none
+        }
+
+        .btn:disabled {
+            opacity: .38;
+            cursor: not-allowed;
+            transform: none !important
+        }
+
+        .btn.ghost {
+            background: #fff;
+            color: var(--pink);
+            border: 2px solid var(--pink);
+            box-shadow: var(--sh-sm);
+        }
+
+        .btn.hidden {
+            display: none
+        }
+
+        /* ─── CARD ─── */
+        .card {
+            background: var(--card);
+            border-radius: var(--r);
+            box-shadow: var(--sh);
+            border: 1.5px solid var(--border);
+        }
+
+        /* ════════════════════════════════
+   SCREEN 1 — START
+════════════════════════════════ */
+        #s1 .card {
+            max-width: 380px;
+            width: 100%;
+            padding: 44px 32px 36px;
+            text-align: center;
+        }
+
+        #s1 .top-emoji {
+            font-size: 2.6rem;
+            display: block;
+            margin-bottom: 18px;
+            animation: bounce 2.4s ease-in-out infinite
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        #s1 h1 {
+            font-size: clamp(1.4rem, 5.5vw, 1.85rem);
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        #s1 h1 span {
+            color: var(--pink)
+        }
+
+        #s1 p {
+            font-size: .9rem;
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 30px;
+        }
+
+        .arrow-icon {
+            display: inline-block;
+            border: 2.5px solid currentColor;
+            border-left: none;
+            border-top: none;
+            width: 9px;
+            height: 9px;
+            transform: rotate(-45deg) translateY(-2px);
+        }
+
+        /* ════════════════════════════════
+   SCREEN 2 — REASONS
+════════════════════════════════ */
+        #s2 {
+            justify-content: flex-start;
+            padding-top: 40px
+        }
+
+        #s2 h2 {
+            font-size: clamp(1.25rem, 5vw, 1.65rem);
+            font-weight: 800;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        #s2>.subtitle {
+            font-size: .82rem;
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .reason-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 440px;
+            width: 100%;
+        }
+
+        .reason-card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            box-shadow: var(--sh-sm);
+            overflow: hidden;
+            cursor: pointer;
+            transition: box-shadow .2s;
+        }
+
+        .reason-card:active {
+            transform: scale(.98)
+        }
+
+        .reason-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 18px;
+        }
+
+        .reason-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            flex-shrink: 0;
+            transition: background .3s, box-shadow .3s;
+        }
+
+        .reason-card.open .reason-dot {
+            background: var(--pink);
+            box-shadow: 0 0 0 4px var(--pink-glow);
+        }
+
+        .reason-title {
+            font-size: .88rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .reason-chevron {
+            margin-left: auto;
+            border: 2px solid #ccc;
+            border-left: none;
+            border-top: none;
+            width: 8px;
+            height: 8px;
+            transform: rotate(45deg);
+            transition: transform .35s, border-color .3s;
+            flex-shrink: 0;
+        }
+
+        .reason-card.open .reason-chevron {
+            transform: rotate(225deg);
+            border-color: var(--pink);
+        }
+
+        .reason-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s cubic-bezier(.4, 0, .2, 1),
+                padding .4s;
+            padding: 0 18px;
+        }
+
+        .reason-card.open .reason-body {
+            max-height: 120px;
+            padding: 0 18px 15px;
+        }
+
+        .reason-body p {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        #s2 .btn {
+            margin-top: 20px
+        }
+
+        /* ════════════════════════════════
+   SCREEN 3 — MEMORY
+════════════════════════════════ */
+        #s3 {
+            justify-content: flex-start;
+            padding-top: 36px
+        }
+
+        #s3 h2 {
+            font-size: clamp(1.2rem, 5vw, 1.6rem);
+            font-weight: 800;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        #s3>.subtitle {
+            font-size: .82rem;
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .mem-stats {
+            font-size: .82rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .mem-stats b {
+            color: var(--pink)
+        }
+
+        .mem-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 9px;
+            max-width: 380px;
+            width: 100%;
+        }
+
+        .mcard {
+            aspect-ratio: 1;
+            perspective: 600px;
+            cursor: pointer;
+        }
+
+        .mcard-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform .42s cubic-bezier(.4, 0, .2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .mcard.flipped .mcard-inner,
+        .mcard.matched .mcard-inner {
+            transform: rotateY(180deg)
+        }
+
+        .mface {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .mfront {
+            background: #fff;
+            border: 1.5px solid var(--border);
+            box-shadow: var(--sh-sm);
+            font-size: 1.2rem;
+            color: var(--border);
+        }
+
+        .mback {
+            background: var(--bg2);
+            border: 1.5px solid rgba(255, 133, 162, .25);
+            font-size: clamp(1.3rem, 5.5vw, 1.75rem);
+            transform: rotateY(180deg);
+        }
+
+        .mcard.matched .mback {
+            background: #ffeef2;
+            border-color: rgba(255, 133, 162, .5);
+            animation: matchPop .38s cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        @keyframes matchPop {
+            0% {
+                transform: rotateY(180deg) scale(1)
+            }
+
+            50% {
+                transform: rotateY(180deg) scale(1.18)
+            }
+
+            100% {
+                transform: rotateY(180deg) scale(1)
+            }
+        }
+
+        #s3 .btn {
+            margin-top: 18px
+        }
+
+        /* ─── CONFETTI ─── */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            display: none;
+        }
+
+        /* ════════════════════════════════
+   SCREEN 4 — FINALE
+════════════════════════════════ */
+        #s4 .card {
+            max-width: 400px;
+            width: 100%;
+            padding: 44px 32px 36px;
+            text-align: center;
+        }
+
+        #s4 .f-emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 14px;
+            animation: bounce 3s ease-in-out infinite
+        }
+
+        #s4 h2 {
+            font-size: clamp(1.35rem, 5.5vw, 1.8rem);
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        #s4 h2 span {
+            color: var(--pink)
+        }
+
+        #s4 .wish {
+            font-size: .88rem;
+            color: var(--muted);
+            line-height: 1.85;
+            margin-bottom: 26px;
+        }
+
+        .sign {
+            display: inline-block;
+            font-size: .88rem;
+            font-weight: 700;
+            color: var(--pink);
+            padding: 9px 22px;
+            background: #fff9fb;
+            border: 1.5px solid var(--pink);
+            border-radius: 50px;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 28px;
+            margin-top: 20px;
+            background: var(--pink);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: .88rem;
+            font-weight: 700;
+            border-radius: var(--rBtn);
+            text-decoration: none;
+            box-shadow: 0 6px 20px var(--pink-glow);
+            transition: transform .13s cubic-bezier(.34, 1.56, .64, 1), box-shadow .15s;
+        }
+
+        .btn-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 28px var(--pink-glow)
+        }
+
+        .btn-link:active {
+            transform: scale(.91)
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── FLOATING BACKGROUND ── -->
+    <div id="bgWrap"></div>
+
+    <!-- ── CONFETTI ── -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- ════════ SCREEN 1 ════════ -->
+    <section id="s1" class="screen active">
+        <div class="step-dots">
+            <div class="step-dot on"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+        </div>
+        <div class="card">
+            <span class="top-emoji">💐</span>
+            <h1>С 8 Марта,<br><span>рыжик!</span> ✨</h1>
+            <p>Я подготовил для тебя маленький квест.<br>Пройди его, чтобы открыть подарок 🎁</p>
+            <button class="btn" id="btnStart">
+                Начать &nbsp;<span class="arrow-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ════════ SCREEN 2 ════════ -->
+    <section id="s2" class="screen">
+        <div class="step-dots">
+            <div class="step-dot"></div>
+            <div class="step-dot on"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+        </div>
+        <h2>Почему ты - моё всё</h2>
+        <p class="subtitle">Нажми на каждую карточку, чтобы узнать 🌸</p>
+        <div class="reason-list" id="reasonList"></div>
+        <button class="btn" id="btnNext2" disabled>Далее &nbsp;<span class="arrow-icon"></span></button>
+    </section>
+
+    <!-- ════════ SCREEN 3 ════════ -->
+    <section id="s3" class="screen">
+        <div class="step-dots">
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot on"></div>
+            <div class="step-dot"></div>
+        </div>
+        <h2>Найди пары 🎴</h2>
+        <p class="subtitle">Переверни все совпадающие карточки!</p>
+        <p class="mem-stats">Ходов: <b id="moveCount">0</b></p>
+        <div class="mem-grid" id="memGrid"></div>
+        <button class="btn hidden" id="btnNext3">Забрать подарок 🎁</button>
+    </section>
+
+    <!-- ════════ SCREEN 4 ════════ -->
+    <section id="s4" class="screen">
+        <div class="step-dots">
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot on"></div>
+        </div>
+        <div class="card">
+            <span class="f-emoji">🌷</span>
+            <h2>Ты самая <span>лучшая!</span></h2>
+            <p class="wish">
+                Ты мой любимый человек, и я очень рад, что ты есть в моей жизни.
+                Ты делаешь каждый день теплее своей улыбкой, добротой и тем, какая ты настоящая.
+                Пусть этот день будет особенным - таким же особенным, как ты сама.
+                Расцветай, смейся, будь счастлива!
+                С праздником, моя весна. 💖
+            </p>
+            <div class="sign">Твой Мусорской 🤍</div><br />
+            <a class="btn-link" href="https://t.me/yanechort1k" target="_blank" rel="noopener">
+                Написать мне 💌
+            </a>
+        </div>
+    </section>
+
+    <script>
+        /* ══════════════════════════════════════
+           FLOATING SVG BACKGROUND
+        ══════════════════════════════════════ */
+        (function () {
+            const wrap = document.getElementById('bgWrap');
+            const W = () => window.innerWidth;
+            const H = () => window.innerHeight;
+
+            const SVG_TULIP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 60" fill="none">
+    <path d="M20 55 C20 55 20 30 20 25" stroke="#ffb3c6" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M20 25 C20 25 14 18 12 10 C10 2 20 0 20 0 C20 0 30 2 28 10 C26 18 20 25 20 25Z" fill="#ff85a2" opacity=".9"/>
+    <path d="M20 10 C20 10 16 14 15 20 C17 18 20 17 20 17Z" fill="#ff4d79" opacity=".5"/>
+    <path d="M20 25 C17 20 10 22 8 28 C6 33 12 35 20 25Z" fill="#ffb3c6" opacity=".85"/>
+    <path d="M20 25 C23 20 30 22 32 28 C34 33 28 35 20 25Z" fill="#ffb3c6" opacity=".85"/>
+  </svg>`;
+            const SVG_HEART = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 36">
+    <path d="M20 34 C20 34 2 22 2 11 C2 5 7 1 13 1 C16 1 19 3 20 5 C21 3 24 1 27 1 C33 1 38 5 38 11 C38 22 20 34 20 34Z" fill="#ff85a2" opacity=".75"/>
+  </svg>`;
+
+            function spawn() {
+                const el = document.createElement('div');
+                el.className = 'float-icon';
+                const isTulip = Math.random() > .55;
+                const sz = isTulip ? (18 + Math.random() * 16) : (10 + Math.random() * 14);
+                const dur = 9 + Math.random() * 10;
+                const delay = Math.random() * 8;
+                el.style.cssText = `
+      left:${Math.random() * 100}%;
+      bottom:-80px;
+      width:${sz}px;
+      animation-duration:${dur}s;
+      animation-delay:${delay}s;
+    `;
+                el.innerHTML = isTulip ? SVG_TULIP : SVG_HEART;
+                wrap.appendChild(el);
+                setTimeout(() => el.remove(), (dur + delay + 1) * 1000);
+            }
+
+            for (let i = 0; i < 20; i++) spawn();
+            setInterval(() => spawn(), 900);
+        })();
+
+        /* ══════════════════════════════════════
+           NAVIGATION
+        ══════════════════════════════════════ */
+        const SCREENS = ['s1', 's2', 's3', 's4'];
+        let cur = 0;
+        function goTo(idx) {
+            document.getElementById(SCREENS[cur]).classList.remove('active');
+            cur = idx;
+            document.getElementById(SCREENS[cur]).classList.add('active');
+        }
+
+        document.getElementById('btnStart').addEventListener('click', () => goTo(1));
+
+        /* ══════════════════════════════════════
+           SCREEN 2 — REASONS
+        ══════════════════════════════════════ */
+        const REASONS = [
+            { title: 'Твоя доброта', body: 'Ты добра к каждому - это редкое и настоящее качество, которое я очень ценю в тебе. 🧡' },
+            { title: 'Твоя улыбка', body: 'Когда ты улыбаешься, весь мир становится лучше. Правда. Я это видел. 💗' },
+            { title: 'Твоя красота', body: 'И внешняя, и внутренняя. Ты красива по-настоящему, и это не просто слова. 🌹' },
+            { title: 'Твой смех', body: 'Твой смех - лучший звук на свете. С ним любой день становится праздником. 🎶' },
+            { title: 'Ты - настоящая', body: 'Ты не притворяешься и не надеваешь масок. Именно такой ты мне особенно дорога. ✨' },
+        ];
+        let openedReasons = 0;
+        const list = document.getElementById('reasonList');
+
+        REASONS.forEach((r, i) => {
+            const item = document.createElement('div');
+            item.className = 'reason-card';
+            item.innerHTML = `
+    <div class="reason-header">
+      <div class="reason-dot"></div>
+      <span class="reason-title">${r.title}</span>
+      <span class="reason-chevron"></span>
+    </div>
+    <div class="reason-body"><p>${r.body}</p></div>`;
+            item.addEventListener('click', () => {
+                const wasOpen = item.classList.contains('open');
+                item.classList.toggle('open');
+                if (!wasOpen) {
+                    openedReasons++;
+                    if (openedReasons >= REASONS.length) {
+                        document.getElementById('btnNext2').disabled = false;
+                    }
+                }
+            });
+            list.appendChild(item);
+        });
+
+        document.getElementById('btnNext2').addEventListener('click', () => {
+            initMemory();
+            goTo(2);
+        });
+
+        /* ══════════════════════════════════════
+           SCREEN 3 — MEMORY
+        ══════════════════════════════════════ */
+        const MEM_ICONS = ['🌸', '🌷', '🎀', '💖', '🍭', '✨'];
+        let mFlipped = [], mMatched = 0, mMoves = 0, mLocked = false;
+
+        function initMemory() {
+            const grid = document.getElementById('memGrid');
+            grid.innerHTML = '';
+            mFlipped = []; mMatched = 0; mMoves = 0; mLocked = false;
+            document.getElementById('moveCount').textContent = '0';
+            document.getElementById('btnNext3').classList.add('hidden');
+            const deck = [...MEM_ICONS, ...MEM_ICONS].sort(() => Math.random() - .5);
+            deck.forEach(icon => {
+                const c = document.createElement('div');
+                c.className = 'mcard';
+                c.dataset.icon = icon;
+                c.innerHTML = `<div class="mcard-inner">
+      <div class="mface mfront">✿</div>
+      <div class="mface mback">${icon}</div>
+    </div>`;
+                c.addEventListener('click', () => flipMem(c));
+                grid.appendChild(c);
+            });
+        }
+
+        function flipMem(c) {
+            if (mLocked || c.classList.contains('flipped') || c.classList.contains('matched')) return;
+            c.classList.add('flipped');
+            mFlipped.push(c);
+            if (mFlipped.length === 2) {
+                mLocked = true;
+                mMoves++;
+                document.getElementById('moveCount').textContent = mMoves;
+                const [a, b] = mFlipped;
+                if (a.dataset.icon === b.dataset.icon) {
+                    a.classList.add('matched'); b.classList.add('matched');
+                    mMatched++; mFlipped = []; mLocked = false;
+                    if (mMatched === MEM_ICONS.length) {
+                        setTimeout(() => {
+                            launchConfetti();
+                            document.getElementById('btnNext3').classList.remove('hidden');
+                        }, 400);
+                    }
+                } else {
+                    setTimeout(() => {
+                        a.classList.remove('flipped');
+                        b.classList.remove('flipped');
+                        mFlipped = []; mLocked = false;
+                    }, 900);
+                }
+            }
+        }
+
+        document.getElementById('btnNext3').addEventListener('click', () => goTo(3));
+
+        /* ══════════════════════════════════════
+           CONFETTI
+        ══════════════════════════════════════ */
+        (function () {
+            const cv = document.getElementById('confettiCanvas');
+            const ctx = cv.getContext('2d');
+            const CLR = ['#ff85a2', '#ffd6e0', '#e05070', '#a855f7', '#facc15', '#4ade80', '#60a5fa'];
+            let pieces = [], animId;
+
+            class Piece {
+                constructor() {
+                    this.x = Math.random() * cv.width; this.y = -14;
+                    this.w = 6 + Math.random() * 7; this.h = 4 + Math.random() * 4;
+                    this.color = CLR[Math.floor(Math.random() * CLR.length)];
+                    this.rot = Math.random() * Math.PI * 2;
+                    this.rv = (Math.random() - .5) * .18;
+                    this.sy = 2.8 + Math.random() * 3.2;
+                    this.sx = (Math.random() - .5) * 2;
+                    this.al = 1;
+                }
+                update() { this.y += this.sy; this.x += this.sx; this.rot += this.rv; if (this.y > cv.height) this.al -= .04 }
+                draw() { ctx.save(); ctx.globalAlpha = this.al; ctx.fillStyle = this.color; ctx.translate(this.x, this.y); ctx.rotate(this.rot); ctx.fillRect(-this.w / 2, -this.h / 2, this.w, this.h); ctx.restore() }
+            }
+
+            window.launchConfetti = function () {
+                cv.width = innerWidth; cv.height = innerHeight;
+                cv.style.display = 'block';
+                pieces = []; for (let i = 0; i < 160; i++)pieces.push(new Piece());
+                if (animId) cancelAnimationFrame(animId);
+                let t = 0;
+                (function loop() {
+                    ctx.clearRect(0, 0, cv.width, cv.height);
+                    t++; if (t < 70 && t % 4 === 0) for (let i = 0; i < 8; i++)pieces.push(new Piece());
+                    pieces.forEach(p => { p.update(); p.draw() });
+                    pieces = pieces.filter(p => p.al > 0);
+                    if (pieces.length) animId = requestAnimationFrame(loop);
+                    else cv.style.display = 'none';
+                })();
+            };
+        })();
+    </script>
+</body>
+
+</html>
